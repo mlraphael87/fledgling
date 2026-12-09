@@ -137,14 +137,12 @@ export function ProductWindow() {
               </div>
               <dl className="mt-6 space-y-3.5">
                 {SKILLS.map(([label, score]) => (
-                  <div key={label}>
-                    <div className="flex justify-between text-xs">
-                      <dt className="text-muted-foreground">{label}</dt>
-                      <dd className="font-mono">{score}/5</dd>
-                    </div>
-                    <div className="mt-1.5 h-1.5 rounded-full bg-white/[0.07]">
+                  <div key={label} className="grid grid-cols-[1fr_auto] items-baseline gap-x-3">
+                    <dt className="text-xs text-muted-foreground">{label}</dt>
+                    <dd className="font-mono text-xs">{score}/5</dd>
+                    <dd className="col-span-2 mt-1.5 h-1.5 rounded-full bg-white/[0.07]" aria-hidden="true">
                       <div className={cn("h-full rounded-full", scoreFill(score))} style={{ width: `${score * 20}%` }} />
-                    </div>
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -177,9 +175,9 @@ export function SkillsVisual() {
         {SKILLS.map(([label, score]) => (
           <div key={label} className="grid grid-cols-[6.5rem_1fr_2rem] items-center gap-3 text-xs">
             <dt className="text-muted-foreground">{label}</dt>
-            <div className="h-1.5 rounded-full bg-white/[0.07]">
+            <dd className="h-1.5 rounded-full bg-white/[0.07]" aria-hidden="true">
               <div className={cn("h-full rounded-full", scoreFill(score))} style={{ width: `${score * 20}%` }} />
-            </div>
+            </dd>
             <dd className="text-right font-mono">{score}/5</dd>
           </div>
         ))}
